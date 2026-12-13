@@ -26,6 +26,22 @@ body:has(#prologue:not([hidden])){overflow:hidden}
 @media(max-width:600px){#replay{height:34px}#prologue button{padding:0 11px;font-size:14px}#prologue footer{bottom:max(14px,env(safe-area-inset-bottom))}}
 @media(max-width:360px){.brand{font-size:14px}#replay{width:28px}#home nav{gap:2px}}
 @media(max-height:500px){#prologue button{height:33px;padding:0 12px;font-size:13px}#prologue footer{bottom:8px}#replay{height:34px}}
+/* Leave room for both portrait rows and the play controls after the opening. */
+@media(max-aspect-ratio:1/1){
+  #home main{width:min(90vw,calc((100svh - 250px)*.76));min-width:min(90vw,320px);gap:clamp(12px,2svh,22px);min-height:0;padding:1svh 0 2svh}
+  #home h1{font-size:min(10vw,6.6svh)}
+  .cpu #home h1{font-size:min(7vw,5.1svh)}
+  #home .below{gap:10px;width:min(92vw,560px);align-self:center}
+  #home .below p{font-size:14px}
+  #home .actions button{height:44px}
+  #lineup{gap:min(2vw,1.3svh)}
+}
+@media(min-aspect-ratio:2/3) and (max-aspect-ratio:1/1){
+  #home main{width:min(86vw,calc((100svh - 250px)*.895))}
+  #lineup .fighter{aspect-ratio:.63}
+  #lineup .portrait{background-size:505% 119%;background-position:var(--x) 5%}
+  #lineup .meta{bottom:4%}
+}
 </style>
 </head><body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
