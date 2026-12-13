@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="520" viewBox="0 0 80 260">
+<defs><linearGradient id="glass"><stop stop-color="#034524"/><stop offset=".25" stop-color="#2cba21"/><stop offset=".48" stop-color="#95ed11"/><stop offset=".7" stop-color="#02892b"/><stop offset="1" stop-color="#002310"/></linearGradient></defs>
+<path d="M29 9H51L54 22L52 26L57 77Q58 87 68 100Q74 108 73 125V245Q73 255 64 255H16Q7 255 7 245V125Q6 110 12 100Q22 86 23 77L28 26L26 22Z" stroke="#0a1116" stroke-width="5" fill="url(#glass)"/>
+<path d="M32 31L26 78Q26 88 16 104M14 113V144M14 220V238" stroke="#d4ff78" stroke-width="4" fill="none"/>
+<path d="M24 6L53 5L55 12L25 13Z" stroke="#0a1116" stroke-width="4" fill="#148dec"/>
+<path d="M24 50L54 40L55 57L23 67Z" fill="white"/>
+<g transform="translate(40 178) rotate(25)"><ellipse rx="29" ry="51" fill="#038c40" stroke="#fff9cd" stroke-width="3"/><ellipse rx="24" ry="46" fill="none" stroke="#ecda50" stroke-width="2"/><rect x="-12" y="-50" width="24" height="100" rx="8" fill="white"/><text transform="rotate(-90)" text-anchor="middle" fill="#09286b" y="6.5" font-family="Arial" font-weight="900" font-size="17">TUBORG</text></g>
+<path d="M10 245H70" stroke="#042c1a" stroke-width="6"/><path d="M18 117L61 116" stroke="#008013" stroke-width="3"/>
+</svg>

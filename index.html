@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cringe Fighting • 5×5</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 17V6L20 3V15M9 9L20 6"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 1H22L14 10H20L4 24L9 14H3Z"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9L22 15M16 15L22 9"/></symbol>
+<symbol id="gamepad" viewBox="0 0 24 24"><path d="M8 6H16Q20 6 21 11L22 17Q21 21 18 18L15 15H9L6 18Q3 21 2 17L3 11Q4 6 8 6ZM6 11H10M8 9V13M15 12H15.2M18 10H18.2"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6H6C11 6 13 18 18 18H21L18 15M21 18L18 21M3 18H6Q8 18 10 15M14 9Q16 6 18 6H21L18 3M21 6L18 9"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4V20M16 4V20"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></symbol>
+</defs></svg>
+<div id="home">
+<header><div class="brand">Cringe<i>Fighting</i></div>
+<nav><button id="info" aria-label="Управление"><svg><use href="#gamepad"/></svg><span>Управление</span></button><button id="music" aria-label="Выключить музыку" aria-pressed="true" title="Музыка (M)"><svg><use href="#note"/></svg></button><button id="audio" title="Звуковые эффекты" aria-label="Выключить звук"><svg><use href="#sound"/></svg></button><button id="screen" aria-label="Во весь экран"><svg><use href="#full"/></svg></button></nav></header>
+<main>
+<div class="intro"><div class="cap" id="step"></div><h1 id="title"></h1></div>
+<div id="lineup"></div>
+<div class="below"><p id="hint" aria-live="polite"></p><div class="actions"><button id="back" hidden>Назад</button><button id="mix" aria-label="Случайный порядок" title="Перемешать"><svg><use href="#shuffle"/></svg></button><button id="next" class="primary"></button></div></div>
+</main></div>
+<section id="arena" hidden><canvas width="1600" height="900" aria-label="Арена"></canvas><button id="pauseBtn" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
+<div id="quick"><span><kbd>A</kbd><kbd>D</kbd> Движение</span><span><kbd>W</kbd> Прыжок</span><span><kbd>S</kbd> Блок</span><span><kbd>J</kbd> Рука</span><span><kbd>K</kbd> Нога</span><span><kbd>L</kbd> Спецприём</span><span><kbd>Q</kbd> Смена</span></div>
+<div id="touch"><div><button data-code="KeyA">◀</button><button data-code="KeyD">▶</button><button data-code="KeyW">▲</button><button data-code="KeyS">Блок</button></div><div><button data-code="KeyQ">Смена</button><button data-code="KeyJ">Рука</button><button data-code="KeyK">Нога</button><button data-code="KeyL">⚡</button></div></div></section>
+<dialog id="modal"><div class="cap" id="kicker"></div><h2></h2>
+<div id="help">
+<p>Побеждает команда, которая выбьет всех пятерых. После нокаута в бой вступает следующий. У выжившего сохраняется здоровье.</p>
+<div class="keys"><div>Движение <span><kbd>A</kbd><kbd>D</kbd></span></div><div>Прыжок <kbd>W</kbd></div><div>Удар рукой <kbd>J</kbd></div><div>Удар ногой <kbd>K</kbd></div><div>Блок <kbd>S</kbd></div><div>Спецприём <kbd>L</kbd></div><div>Смена бойца <kbd>Q</kbd></div><div>Пауза <kbd>Esc</kbd></div></div>
+<p>Для спецприёма нужна полная шкала с молнией. Она заряжается со временем и при попаданиях. На телефоне удобнее играть горизонтально.</p>
+</div>
+<div class="mixer"><button id="mToggle" aria-pressed="true">Музыка · вкл</button><input id="volume" type="range" min="0" max="100" value="34" aria-label="Громкость музыки"></div>
+<p id="summary"></p><div class="actions"><button id="leave">К выбору</button><button id="resume" class="primary">Продолжить</button></div></dialog>
+<audio id="theme" loop preload="auto" src="score.wav"></audio>
+<script src="game.js"></script>
+</body></html>
