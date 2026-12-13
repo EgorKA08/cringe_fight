@@ -3,7 +3,30 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cringe Fighting • 5×5</title>
+<link rel="preload" as="image" href="court.png" fetchpriority="high">
+<link rel="preload" as="image" href="crew.png">
+<link rel="preload" as="image" href="rivals.png">
+<link rel="preload" as="script" href="prologue.js">
 <link rel="stylesheet" href="style.css">
+<style>
+body:has(#prologue:not([hidden])){overflow:hidden}
+#prologue{position:fixed;inset:0;z-index:100;background:#0a080f url(court.png) center/cover;isolation:isolate;touch-action:manipulation}
+#prologue canvas{pointer-events:none}
+#prologue footer{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:3.5%;right:3.5%;display:flex;align-items:center;justify-content:space-between}
+#prologue button,#replay{border:1px solid #fff5;background:#0c0914d9;color:#fff7e8;gap:8px;line-height:1;height:42px}
+#prologue button:hover,#replay:hover{color:#ffbe28;border-color:#ffc53f}
+#prologue svg,#replay svg{width:20px;height:20px}
+#prologue progress{position:absolute;bottom:0;left:0;width:100%;height:3px;appearance:none;border:0;background:#221e25;color:var(--bar,#ffbd18)}
+#prologue progress::-webkit-progress-bar{background:#221e25}
+#prologue progress::-webkit-progress-value{background:var(--bar,#ffbd18)}
+#prologue progress::-moz-progress-bar{background:var(--bar,#ffbd18)}
+#prologue kbd{font-size:12px;min-width:0;height:22px}
+#replay{padding:0 12px;height:46px}
+@media(max-width:890px){#replay span,#prologue kbd{display:none}#replay{height:38px;aspect-ratio:1;padding:0}}
+@media(max-width:600px){#replay{height:34px}#prologue button{padding:0 11px;font-size:14px}#prologue footer{bottom:max(14px,env(safe-area-inset-bottom))}}
+@media(max-width:360px){.brand{font-size:14px}#replay{width:28px}#home nav{gap:2px}}
+@media(max-height:500px){#prologue button{height:33px;padding:0 12px;font-size:13px}#prologue footer{bottom:8px}#replay{height:34px}}
+</style>
 </head><body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V6L20 3V15M9 9L20 6"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></symbol>
@@ -18,7 +41,7 @@
 </defs></svg>
 <div id="home">
 <header><div class="brand">Cringe<i>Fighting</i></div>
-<nav><button id="info" aria-label="Управление"><svg><use href="#gamepad"/></svg><span>Управление</span></button><button id="music" aria-label="Выключить музыку" aria-pressed="true" title="Музыка (M)"><svg><use href="#note"/></svg></button><button id="audio" title="Звуковые эффекты" aria-label="Выключить звук"><svg><use href="#sound"/></svg></button><button id="screen" aria-label="Во весь экран"><svg><use href="#full"/></svg></button></nav></header>
+<nav><button hidden id="replay" title="Повторить заставку" aria-label="Повторить заставку"><svg viewBox="0 0 24 24"><path d="M4 10A8.5 8.5 0 1 1 5 17M4 4V10H10"/><path d="M10 9L15 12 10 15Z" fill="currentColor" stroke="none"/></svg><span>Заставка</span></button><button id="info" aria-label="Управление"><svg><use href="#gamepad"/></svg><span>Управление</span></button><button id="music" aria-label="Выключить музыку" aria-pressed="true" title="Музыка (M)"><svg><use href="#note"/></svg></button><button id="audio" title="Звуковые эффекты" aria-label="Выключить звук"><svg><use href="#sound"/></svg></button><button id="screen" aria-label="Во весь экран"><svg><use href="#full"/></svg></button></nav></header>
 <main>
 <div class="intro"><div class="cap" id="step"></div><h1 id="title"></h1></div>
 <div id="lineup"></div>
@@ -35,6 +58,15 @@
 </div>
 <div class="mixer"><button id="mToggle" aria-pressed="true">Музыка · вкл</button><input id="volume" type="range" min="0" max="100" value="34" aria-label="Громкость музыки"></div>
 <p id="summary"></p><div class="actions"><button id="leave">К выбору</button><button id="resume" class="primary">Продолжить</button></div></dialog>
-<audio id="theme" loop preload="auto" src="score.wav"></audio>
+<audio id="theme" loop preload="metadata" src="score.wav"></audio>
+<section id="prologue" hidden role="dialog" aria-modal="true" aria-label="Заставка Cringe Fighting">
+ <canvas aria-label="Эта пятёрка была призвана спасти мир от несправедливости. Но стоило пацанам начать развиваться, как на их пути встали эти пятеро."></canvas>
+ <footer>
+  <button id="introSound"><svg><use href="#sound"/></svg><span>Включить звук</span></button>
+  <button id="skipIntro">Пропустить <kbd>Esc</kbd><svg viewBox="0 0 24 24"><path d="M5 5L15 12 5 19Z" fill="currentColor" stroke="none"/><path d="M18 5V19" stroke-width="3"/></svg></button>
+ </footer>
+ <progress max="16" value="0" aria-label="Ход заставки"></progress>
+</section>
 <script src="game.js"></script>
+<script src="prologue.js"></script>
 </body></html>
